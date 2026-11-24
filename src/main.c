@@ -29,18 +29,26 @@ main()
 
   // get our texture
   stbi_set_flip_vertically_on_load(true);
-  Texture tex = texture_load_from_file(ASSETS_DIR"tex.jpg");
-  texture_use(tex);
+  struct Texture tex1 = texture_init(0);
+  struct Texture tex2 = texture_init(1);
+  texture_load_file(&tex1, ASSETS_DIR"tex.png", false);
+  texture_load_file(&tex2, ASSETS_DIR"awesomeface.png", true);
+
+  shader_set_int(shader, "tex1", tex1.unit);
+  shader_set_int(shader, "tex2", tex2.unit);
 
   while(!glfwWindowShouldClose(window)){
+    texture_use(tex1);
+    texture_use(tex2);
     shader_use(shader);
+
     float current_frame = glfwGetTime();
     shader_set_float(shader, "dt", current_frame);
 
     // rendering
-    //render_pink_screen();
-    glClear(GL_COLOR_BUFFER_BIT);
-    glClearColor(0, 0, 0, 0);
+    render_pink_screen();
+    //glClear(GL_COLOR_BUFFER_BIT);
+    //glClearColor(0, 0, 0, 0);
 
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);

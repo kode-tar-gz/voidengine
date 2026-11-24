@@ -1,16 +1,26 @@
+#include <stdbool.h>
+#include <stdint.h>
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 #include "core.h"
 #include "texture.h"
 
-Texture
-texture_load_from_file(const char *filepath)
+struct Texture
+texture_init(uint8_t unit)
 {
-  // get our texture
-  Texture tex; glGenTextures(1, &tex);
-  glBindTexture(GL_TEXTURE_2D, tex);
+  struct Texture tex = {.id = 0, .unit = unit};
+  glGenTextures(1, &tex.id);
+  return tex;
+}
 
-  // set filtering options
+uint8_t
+texture_load_file(struct Texture *tex, const char *filepath, bool alpha)
+{
+  void_log(LOG, "Texture unit for %s: %d\n", filepath, tex->unit);
+  glActiveTexture(GL_TEXTURE0 + tex->unit);
+  glBindTexture(GL_TEXTURE_2D, tex->id);
+
+  // set all the filtering and mapping options we want
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
@@ -19,19 +29,25 @@ texture_load_from_file(const char *filepath)
   // get the texture data
   int t_width, t_height, nr_channels;
   uint8_t *t_data = stbi_load(filepath, &t_width, &t_height, &nr_channels, 0);
-  if(t_data == NULL) void_log(ERROR, "Failed to load image '%s'.\n", filepath);
-  // load the texture and its mipmap
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, t_width, t_height,
-	       0, GL_RGB, GL_UNSIGNED_BYTE, t_data);
-  glGenerateMipmap(GL_TEXTURE_2D);
+
+  // load the texture and its mipmap, use GL_RGBA if alpha == true
+  if (t_data) {
+    int32_t format = alpha ? GL_RGBA : GL_RGB;
+    void_log(LOG, "Alpha for %s: %s, %s\n", filepath, alpha ? "true" : "false", format == GL_RGB ? "GL_RGB" : "GL_RGBA");
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, t_width, t_height, 0, format, GL_UNSIGNED_BYTE, t_data);
+    glGenerateMipmap(GL_TEXTURE_2D);
+  } else void_log(ERROR, "Failed to load texture file %s.\n", filepath);
 
   //cleanup
   stbi_image_free(t_data);
-  return tex;
+  gl_check_error();
+
+  return tex->unit;
 }
 
 void
-texture_use(Texture tex)
+texture_use(struct Texture tex)
 {
-  glBindTexture(GL_TEXTURE_2D, tex);
+  glBindTexture(GL_TEXTURE_2D, tex.id);
+  glActiveTexture(GL_TEXTURE0 + tex.unit);
 }

@@ -9,14 +9,29 @@
 
 #include "core.h"
 
-const float vertices[] = {
-  // vertex position     // vertex color      // texture coords
+// rectangle
+const float r_vertices[] = {
+  // first triangle     // vertex color    // tex coords
+  0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,
+  0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,
+ -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,
+ -0.5f,  0.5f, 0.0f,   0.0f, 0.5f, 0.5f,   0.0f, 1.0f,
+};
+
+const uint32_t r_indices[] = {
+  0, 1, 3, // first triangle
+  1, 2, 3 // second triangle
+};
+
+// triangle
+const float t_vertices[] = {
+  // vertex position     // vertex color      // tex coords
    0.0f,  0.5f, 0.0f,    1.0f,  0.0f, 0.0f,   0.5f, 1.0f,
    0.5f, -0.5f, 0.0f,	 0.0f,  1.0f, 0.0f,   1.0f, 0.0f,
   -0.5f, -0.5f, 0.0f,	 0.0f,  0.0f, 1.0f,   0.0f, 0.0f,
 };
 
-const uint32_t indices[] = {
+const uint32_t t_indices[] = {
   0, 1, 2,
 };
 
@@ -124,14 +139,14 @@ init_buffers(uint32_t *VBO, uint32_t *VAO, uint32_t *EBO)
   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, *EBO);
 
   // copy data into buffers
-  glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-  glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(r_vertices), r_vertices, GL_STATIC_DRAW);
+  glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(r_indices), r_indices, GL_STATIC_DRAW);
 
   // set the vertex attribute configuration
   uint32_t pos_index = 0;
   uint32_t col_index = 1;
   uint32_t tex_index = 2;
-  int32_t  size      = 3;
+  int32_t  size      = 4;
   size_t   stride    = 8 * sizeof(float);
   glVertexAttribPointer(pos_index, size, GL_FLOAT, GL_FALSE, stride, (void*)0);
   glEnableVertexAttribArray(pos_index);

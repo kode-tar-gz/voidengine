@@ -2,15 +2,20 @@
 #define TEXTURE_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
-#include "core.h"
+struct Texture {
+  uint32_t id;
+  uint8_t unit;
+};
 
-typedef uint32_t Texture;
+uint8_t
+texture_load_file(struct Texture *tex, const char *filepath, bool alpha);
 
-Texture
-texture_load_from_file(const char *filepath);
+struct Texture
+texture_init(uint8_t unit);
 
 void
-texture_use(Texture tex);
+texture_use(struct Texture tex);
 
 #endif
