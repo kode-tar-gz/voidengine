@@ -22,6 +22,9 @@ main()
   uint32_t VBO, VAO, EBO;
   init_buffers(&VBO, &VAO, &EBO);
 
+  // get vars declared in other files
+  extern float mix_f;
+
   // get our shader
   Shader shader = shader_load_from_file("shaders/vertex.glsl", "shaders/fragment.glsl");
   shader_use(shader);
