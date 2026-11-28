@@ -44,11 +44,12 @@ main()
 
     float current_frame = glfwGetTime();
     shader_set_float(shader, "dt", current_frame);
+    shader_set_float(shader, "mix_f", mix_f);
 
     // rendering
-    render_pink_screen();
-    //glClear(GL_COLOR_BUFFER_BIT);
-    //glClearColor(0, 0, 0, 0);
+    //render_pink_screen();
+    glClear(GL_COLOR_BUFFER_BIT);
+    glClearColor(0, 0, 0, 0);
 
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);

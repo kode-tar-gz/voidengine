@@ -36,6 +36,7 @@ const uint32_t t_indices[] = {
 };
 
 static bool wireframe = false;
+float mix_f = 0.5f;
 
 void
 framebuffer_size_callback(GLFWwindow* window, int width, int height)
@@ -62,6 +63,14 @@ key_callback(GLFWwindow *window, int key, int scancode, int action, int mods)
     wireframe = true ? wireframe == false : false;
     if(wireframe) glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     else glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+  }
+
+  if(key == GLFW_KEY_UP && (action == GLFW_PRESS || action == GLFW_REPEAT)){
+    mix_f += 0.01f;
+  }
+
+  if(key == GLFW_KEY_DOWN && (action == GLFW_PRESS || action == GLFW_REPEAT)){
+    mix_f -= 0.01f;
   }
 }
 

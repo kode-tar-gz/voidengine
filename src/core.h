@@ -6,6 +6,8 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+float mix_f;
+
 typedef enum{
   INFO,
   LOG,
