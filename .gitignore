@@ -3,3 +3,5 @@ assets/
 
 src/nob
 src/nob.old
+
+.DS_Store

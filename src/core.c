@@ -61,13 +61,13 @@ key_callback(GLFWwindow *window, int key, int scancode, int action, int mods)
   }
 
   if(key == GLFW_KEY_W && action == GLFW_PRESS){
-    wireframe = true ? wireframe == false : false;
+    wireframe = wireframe == false ? true : false;
     if(wireframe) glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     else glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
   }
 
   if(key == GLFW_KEY_P && action == GLFW_PRESS){
-    pink = true ? pink == false : false;
+    pink = pink == false ? true : false;
   }
 
   if(key == GLFW_KEY_UP && (action == GLFW_PRESS || action == GLFW_REPEAT)){
@@ -184,7 +184,7 @@ void_log(Log_level lvl, const char *str, ...){
 
   va_list ap;
   va_start(ap, str);
-  vfprintf(lvl != ERROR ? stdout : stderr,
+  vfprintf(lvl == ERROR ? stderr : stdout,
 	   format, ap);
   va_end(ap);
 }
