@@ -5,6 +5,7 @@
 #include "core.h"
 #include "texture.h"
 
+// generates, initalizes and returns a Texture
 struct Texture
 texture_init(uint8_t unit)
 {
@@ -13,6 +14,7 @@ texture_init(uint8_t unit)
   return tex;
 }
 
+// loads image *filepath, binds and loads into *tex. Returns tex's unit
 uint8_t
 texture_load_file(struct Texture *tex, const char *filepath, bool alpha)
 {
@@ -45,6 +47,7 @@ texture_load_file(struct Texture *tex, const char *filepath, bool alpha)
   return tex->unit;
 }
 
+// bind and activate tex
 void
 texture_use(struct Texture tex)
 {

@@ -10,6 +10,7 @@
 #include "shader.h"
 #include "core.h"
 
+// compiles shader at *src
 int32_t
 shader_compile(Shader shader, const char *src)
 {
@@ -30,6 +31,7 @@ shader_compile(Shader shader, const char *src)
   return success;
 }
 
+// deletes shader and frees memory at *src
 void
 shader_delete(Shader shader, char *src)
 {
@@ -37,12 +39,14 @@ shader_delete(Shader shader, char *src)
   free((void*)src);
 }
 
+// gets a shader program ID
 Shader
 shader_program_get()
 {
   return (Shader)glCreateProgram();
 }
 
+// attaches count shaders to shader program prog
 void
 shader_program_attach(Shader prog, int count, ...)
 {
@@ -56,6 +60,7 @@ shader_program_attach(Shader prog, int count, ...)
   va_end(args);
 }
 
+// links shader and returns link status
 int32_t
 shader_program_link(Shader prog)
 {
@@ -64,6 +69,7 @@ shader_program_link(Shader prog)
 
   glLinkProgram(prog);
 
+  // TODO: Make logs that print other parameters to this function
   glGetProgramiv(prog, GL_LINK_STATUS, &success);
   if(!success){
     glGetProgramInfoLog(prog, 512, NULL, info_log);
@@ -75,6 +81,7 @@ shader_program_link(Shader prog)
 
 // here are the functions that are actually available to external contexts
 
+// loads files at vertex and fragment into returned shader id
 Shader
 shader_load_from_file(const char *vertex, const char *fragment)
 {
@@ -100,24 +107,29 @@ shader_load_from_file(const char *vertex, const char *fragment)
   return shader;
 }
 
+// use shader program
 void
 shader_use(Shader shader)
 {
   glUseProgram(shader);
 }
 
+// sets bool uniform var in shader
 void
 shader_set_bool(Shader shader, const char *name, bool val)
 {
   glUniform1i(glGetUniformLocation(shader, name), (int)val);
 }
 
+
+// sets int uniform var in shader
 void
 shader_set_int(Shader shader, const char *name, int val)
 {
   glUniform1i(glGetUniformLocation(shader, name), val);
 }
 
+// sets float uniform var in shader
 void
 shader_set_float(Shader shader, const char *name, float val)
 {
